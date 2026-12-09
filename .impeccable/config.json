@@ -1,0 +1,23 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-09T01:07:44.067Z",
+        "reason": "Claude decided: the JISAD flyer template sets its category and description in Inter (verified by rendering the source SVG); the site and the generated flyer match it"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-09T01:07:54.662Z",
+        "reason": "Claude decided: static HTML scan without CSS flags footer-band/footer-partners; their .wrap/.footer-inner inset 16-48px and the rendered page scans clean at 1280 and 390"
+      }
+    ]
+  }
+}

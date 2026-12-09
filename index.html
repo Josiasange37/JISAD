@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Exposants JISAD · Téléchargez votre flyer</title>
+  <meta name="description" content="Espace exposants JISAD : choisissez le logo de votre entreprise et téléchargez votre flyer officiel en haute définition.">
+  <meta name="theme-color" content="#4E5021">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/LuckiestGuy-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/Inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/app.css?v=4">
+</head>
+<body>
+  <a class="skip" href="#main">Aller au contenu</a>
+
+  <header class="masthead">
+    <img class="masthead-photo" src="assets/img/landscape.jpg" srcset="assets/img/landscape-720.jpg 720w, assets/img/landscape.jpg 1254w" sizes="100vw" alt="" fetchpriority="high">
+    <div class="masthead-bar wrap">
+      <a class="masthead-home" href="#/" aria-label="JISAD, accueil de l'espace exposants">
+        <img class="masthead-fao" src="assets/img/fao.png" alt="Organisation des Nations Unies pour l'alimentation et l'agriculture" width="997" height="253">
+      </a>
+      <span class="masthead-jisad" role="img" aria-label="JISAD"></span>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- View 1: the logo wall -->
+    <section class="view view-list wrap" id="view-list" aria-labelledby="list-title">
+      <div class="intro">
+        <h1 class="display" id="list-title">Choisissez votre logo</h1>
+        <div class="intro-side">
+          <p class="lede">Votre flyer s'ouvre. Un seul bouton pour le télécharger.</p>
+          <div class="search" role="search">
+            <label class="sr-only" for="q">Rechercher une entreprise</label>
+            <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+            <input id="q" type="search" placeholder="Rechercher une entreprise" autocomplete="off" spellcheck="false" enterkeyhint="search">
+            <button class="search-clear" id="q-clear" type="button" aria-label="Effacer la recherche" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <p class="count" id="count" aria-live="polite"></p>
+      <ul class="grid" id="grid"></ul>
+
+      <div class="empty" id="empty" hidden>
+        <p class="empty-title">Aucune entreprise ne correspond à <span id="empty-q"></span>.</p>
+        <p class="empty-text">Vérifiez l'orthographe, ou affichez toute la liste.</p>
+        <button class="btn btn-secondary" id="empty-reset" type="button">Afficher tous les exposants</button>
+      </div>
+
+      <noscript>
+        <p class="empty-title">Activez JavaScript pour afficher les exposants et télécharger votre flyer.</p>
+      </noscript>
+    </section>
+
+    <!-- View 2: one flyer -->
+    <section class="view view-flyer wrap" id="view-flyer" aria-labelledby="flyer-title" hidden>
+      <a class="back" href="#/" id="back">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 5l-7 7 7 7"/></svg>
+        <span>Tous les exposants</span>
+      </a>
+
+      <div class="flyer-layout">
+        <figure class="flyer-frame" id="flyer-frame" aria-busy="true">
+          <span class="flyer-wait" aria-hidden="true"><span class="spinner"></span></span>
+        </figure>
+
+        <div class="flyer-side">
+          <h1 class="display flyer-title" id="flyer-title" tabindex="-1"></h1>
+          <p class="flyer-cat" id="flyer-cat"></p>
+          <p class="flyer-desc" id="flyer-desc"></p>
+
+          <div class="actions">
+            <a class="btn btn-primary btn-download" id="download" href="#" role="button" aria-disabled="true">
+              <span class="btn-icon" aria-hidden="true">
+                <svg class="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+                <svg class="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+                <span class="spinner spinner-btn"></span>
+              </span>
+              <span class="btn-label" id="download-label">Préparation du flyer</span>
+            </a>
+            <button class="btn btn-secondary btn-share" id="share" type="button" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
+              <span>Partager</span>
+            </button>
+          </div>
+          <p class="flyer-note">Image PNG haute définition, 2890 × 2380 px</p>
+
+          <div class="flyer-error" id="flyer-error" role="alert" hidden>
+            <p>Le flyer n'a pas pu être préparé. Vérifiez votre connexion, puis réessayez.</p>
+            <button class="btn btn-secondary" id="retry" type="button">Réessayer</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-band">
+      <div class="wrap footer-inner">
+        <span class="footer-jisad" role="img" aria-label="JISAD"></span>
+        <p class="footer-text">Espace exposants. Chaque entreprise retrouve ici son flyer officiel, prêt à partager.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data/exposants.js?v=4"></script>
+  <script src="assets/js/flyer.js?v=4"></script>
+  <script src="assets/js/app.js?v=4"></script>
+</body>
+</html>
